@@ -1,0 +1,59 @@
+{
+  "experiments": [
+    {
+      "code": "EXP-001",
+      "name": "응급실 찾기",
+      "description": "TODO",
+      "status": "lab",
+      "tags": ["TODO"],
+      "url": "https://er.chanlab.app",
+      "todo": ["status"]
+    },
+    {
+      "code": "EXP-002",
+      "name": "약국 찾기",
+      "description": "TODO",
+      "status": "lab",
+      "tags": ["TODO"],
+      "url": "https://pharmacy.chanlab.app",
+      "todo": ["status"]
+    },
+    {
+      "code": "EXP-003",
+      "name": "chanlab pick",
+      "description": "TODO",
+      "status": "lab",
+      "tags": ["TODO"],
+      "url": "https://pick.chanlab.app",
+      "todo": ["status"]
+    },
+    {
+      "code": "EXP-004",
+      "name": "GrabMP4",
+      "description": "TODO",
+      "status": "lab",
+      "tags": ["TODO"],
+      "url": "TODO",
+      "todo": ["status"]
+    },
+    {
+      "code": "EXP-005",
+      "name": "증명사진 메이커",
+      "description": "TODO",
+      "status": "lab",
+      "tags": ["TODO"],
+      "url": "TODO",
+      "todo": ["status"]
+    }
+  ],
+  "private": [
+    { "name": "news-digest", "description": "TODO" },
+    { "name": "family-weekend", "description": "TODO" },
+    { "name": "daily-report", "description": "TODO" },
+    { "name": "llm-gateway", "description": "TODO" }
+  ],
+  "notes": [],
+  "contact": {
+    "email": "TODO"
+  }
+}

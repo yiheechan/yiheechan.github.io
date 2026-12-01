@@ -1,0 +1,156 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <!-- 기본 메타 -->
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>chan's lab</title>
+  <meta name="description" content="일상의 불편을 코드로 실험하는 chan의 개인 실험실. 응급실 찾기, 약국 찾기 등 작은 웹 실험을 모아둡니다.">
+  <!-- 오픈그래프 메타 (공유 미리보기) -->
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="chan's lab">
+  <meta property="og:description" content="일상의 불편을 코드로 실험합니다. chan의 웹 실험 모음.">
+  <meta property="og:url" content="https://chanlab.app/">
+  <!-- 파비콘 (SVG 플라스크) -->
+  <link rel="icon" type="image/svg+xml" href="favicon.svg">
+  <!-- 구글 폰트: 본문 IBM Plex Sans KR, 라벨 JetBrains Mono -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+KR:wght@400;500;700&family=JetBrains+Mono:wght@400;500;700&display=swap">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <!-- 키보드 사용자를 위한 본문 바로가기 -->
+  <a class="skip" href="#main">본문 바로가기</a>
+
+  <!-- 1) 헤더: 로고 + 앵커 메뉴 -->
+  <header class="site-header">
+    <div class="wrap header-inner">
+      <a class="logo" href="#top" aria-label="chan's lab 홈">
+        <!-- 플라스크 아이콘 -->
+        <svg class="logo-icon" viewBox="0 0 32 32" aria-hidden="true">
+          <path d="M8.5 22 L23.5 22 L26 27 Q26.5 28 25.5 28 L6.5 28 Q5.5 28 6 27 Z" fill="currentColor" class="liquid"/>
+          <path d="M12 4 L20 4 M13 4 L13 12 L5.5 26.5 Q4.5 29 7 29 L25 29 Q27.5 29 26.5 26.5 L19 12 L19 4" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round" stroke-linecap="round"/>
+        </svg>
+        <span>chan's lab</span>
+      </a>
+      <nav aria-label="주요 메뉴">
+        <ul class="menu">
+          <li><a href="#experiments">experiments</a></li>
+          <li><a href="#notes">lab notes</a></li>
+          <li><a href="#about">about</a></li>
+          <li><a href="#contact">contact</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main">
+    <!-- 2) Hero: 모눈 배경 + 프롬프트 + 헤드라인 -->
+    <section class="hero" id="top">
+      <div class="wrap">
+        <p class="prompt mono"><span class="prompt-path">~/chanlab</span> $ whoami</p>
+        <h1>일상의 불편을 코드로 <em>실험</em>합니다.</h1>
+        <p class="lead">
+          생활하다 마주친 작은 불편을 작은 웹 서비스로 만들어 띄워 봅니다.
+          쓸모가 확인되면 다듬고, 아니면 기록으로 남깁니다.
+          이곳은 그 실험들을 모아둔 작업대입니다.
+        </p>
+        <div class="hero-actions">
+          <a class="btn btn-primary" href="#experiments">실험 둘러보기</a>
+          <a class="btn btn-ghost" href="#contact">연락하기</a>
+        </div>
+        <!-- 공개/비공개 실험 수: app.js가 experiments.json에서 계산해 채움 -->
+        <dl class="stats mono" aria-live="polite">
+          <div><dt>public</dt><dd id="statPublic">-</dd></div>
+          <div><dt>private</dt><dd id="statPrivate">-</dd></div>
+        </dl>
+      </div>
+    </section>
+
+    <!-- 3) Experiments: 카드 그리드 (app.js 렌더) -->
+    <section class="section" id="experiments" aria-labelledby="expTitle">
+      <div class="wrap">
+        <p class="eyebrow mono">01 / experiments</p>
+        <h2 id="expTitle">공개 실험</h2>
+        <div class="grid" id="expGrid">
+          <p class="loading mono">loading experiments.json…</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- 4) Private Lab: 다크 박스, 링크 없음 -->
+    <section class="section" aria-labelledby="privTitle">
+      <div class="wrap">
+        <div class="private-box">
+          <p class="eyebrow mono">02 / private lab</p>
+          <h2 id="privTitle">비공개 실험실</h2>
+          <p class="private-desc">개인·가족용으로 돌리는 자동화 봇들입니다. 외부에 공개하지 않습니다.</p>
+          <ul class="private-list" id="privList"></ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- 5) Lab Notes: 날짜 + 내용 목록 -->
+    <section class="section" id="notes" aria-labelledby="notesTitle">
+      <div class="wrap">
+        <p class="eyebrow mono">03 / lab notes</p>
+        <h2 id="notesTitle">실험 노트</h2>
+        <ol class="notes" id="notesList"></ol>
+      </div>
+    </section>
+
+    <!-- 6) About: 닉네임 + 기술스택 4칸 -->
+    <section class="section" id="about" aria-labelledby="aboutTitle">
+      <div class="wrap">
+        <p class="eyebrow mono">04 / about</p>
+        <h2 id="aboutTitle">chan</h2>
+        <p class="about-text">
+          자바·스프링 기반 웹 서비스를 오래 만들어 온 개발자입니다.
+          업무 밖에서는 생활 속 작은 불편을 직접 풀어보는 사이드 실험을 합니다.
+        </p>
+        <div class="stack">
+          <div class="stack-cell"><p class="stack-label mono">BACKEND</p><p>Java · Spring · Oracle</p></div>
+          <div class="stack-cell"><p class="stack-label mono">FRONTEND</p><p>JavaScript · jQuery · JSP</p></div>
+          <div class="stack-cell"><p class="stack-label mono">AUTOMATION</p><p>TODO</p></div>
+          <div class="stack-cell"><p class="stack-label mono">INFRA</p><p>Cloudflare Pages</p></div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- 7) Footer: 연락처 + 면책 + 이스터에그 힌트 -->
+  <footer class="site-footer" id="contact">
+    <div class="wrap">
+      <p class="eyebrow mono">05 / contact</p>
+      <div class="footer-actions">
+        <!-- 메일 버튼: email이 TODO면 app.js가 비활성 버튼으로 교체 -->
+        <a class="btn btn-primary" id="mailBtn" href="#contact">메일 보내기</a>
+        <a class="btn btn-ghost" href="https://github.com/yiheechan" target="_blank" rel="noopener">GitHub</a>
+      </div>
+      <p class="disclaimer">
+        응급실·약국 찾기 등에서 제공하는 정보는 참고용이며, 실제 운영 여부나 진료 가능 여부와 다를 수 있습니다.
+        의료적 판단을 대신하지 않으며, 응급 상황에서는 즉시 119에 연락하세요.
+      </p>
+      <p class="hint mono">press <kbd>`</kbd> to open terminal</p>
+    </div>
+  </footer>
+
+  <!-- 이스터에그: 터미널 오버레이 -->
+  <div class="term" id="term" role="dialog" aria-modal="true" aria-label="터미널" hidden>
+    <div class="term-box">
+      <div class="term-bar mono">
+        <span>chan@lab: ~</span>
+        <button type="button" class="term-close" id="termClose" aria-label="터미널 닫기">×</button>
+      </div>
+      <div class="term-out mono" id="termOut" aria-live="polite"></div>
+      <form class="term-line mono" id="termForm">
+        <label for="termInput"><span class="prompt-path">~/chanlab</span> $</label>
+        <input id="termInput" type="text" autocomplete="off" autocapitalize="off" spellcheck="false">
+      </form>
+    </div>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>

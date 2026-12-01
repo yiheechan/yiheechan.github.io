@@ -1,0 +1,7 @@
+<!-- 파비콘: 플라스크 아이콘 (강조색 액체 + 잉크색 외곽선) -->
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32">
+  <!-- 플라스크 내부 액체 -->
+  <path d="M8.5 22 L23.5 22 L26 27 Q26.5 28 25.5 28 L6.5 28 Q5.5 28 6 27 Z" fill="#2F5BEA"/>
+  <!-- 플라스크 외곽선 -->
+  <path d="M12 4 L20 4 M13 4 L13 12 L5.5 26.5 Q4.5 29 7 29 L25 29 Q27.5 29 26.5 26.5 L19 12 L19 4" fill="none" stroke="#16181D" stroke-width="2.2" stroke-linejoin="round" stroke-linecap="round"/>
+</svg>
