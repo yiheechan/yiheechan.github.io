@@ -1,0 +1,45 @@
+# WebSocket 업그레이드 헤더 처리
+map $http_upgrade $connection_upgrade {
+    default upgrade;
+    ''      close;
+}
+
+server {
+    listen ${WEB_PORT};
+    root /usr/share/nginx/html;
+    client_max_body_size 1m;
+
+    # SPA
+    location / {
+        try_files $uri /index.html;
+    }
+
+    # API (mp4 Range 스트리밍 포함 → 버퍼링 끔)
+    location /api/ {
+        proxy_pass http://127.0.0.1:${API_PORT};
+        proxy_http_version 1.1;
+        proxy_set_header Host $http_host;
+        proxy_buffering off;
+        proxy_read_timeout 300s;
+    }
+
+    # 인증 확인 서브요청 (쿠키 전달, 본문 제외)
+    location = /_auth {
+        internal;
+        proxy_pass http://127.0.0.1:${API_PORT}/api/auth/check;
+        proxy_pass_request_body off;
+        proxy_set_header Content-Length "";
+    }
+
+    # go2rtc (라이브 MSE WebSocket, video-stream.js, frame.jpeg) - 로그인 필요
+    location /go2rtc/ {
+        auth_request /_auth;
+        proxy_pass http://127.0.0.1:1984/;
+        proxy_http_version 1.1;
+        proxy_set_header Host $http_host;
+        proxy_set_header Upgrade $http_upgrade;
+        proxy_set_header Connection $connection_upgrade;
+        proxy_buffering off;
+        proxy_read_timeout 1h;
+    }
+}

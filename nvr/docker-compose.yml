@@ -1,0 +1,52 @@
+# 시놀로지 DS918+ 웹 NVR
+# 모든 서비스 host 네트워크: go2rtc/api 는 127.0.0.1 에만 바인딩, 외부 노출은 web(WEB_PORT) 하나
+services:
+  # 1) 카메라 재배포 + 라이브(MSE) + 스냅샷
+  go2rtc:
+    image: alexxit/go2rtc:1.9.9
+    container_name: nvr-go2rtc
+    network_mode: host
+    env_file: .env
+    # .env 의 CAMERAS 로 설정파일을 생성 후 실행
+    entrypoint: ["sh", "/start.sh"]
+    volumes:
+      - ./go2rtc/start.sh:/start.sh:ro
+    restart: unless-stopped
+
+  # 2) 녹화(ffmpeg -c copy, 60초 세그먼트) + 보존일 삭제
+  recorder:
+    build: ./app
+    image: nvr-app:latest
+    container_name: nvr-recorder
+    network_mode: host
+    env_file: .env
+    command: ["python", "recorder.py"]
+    volumes:
+      - ${REC_PATH:-./rec}:/rec
+    stop_grace_period: 20s   # ffmpeg 가 마지막 mp4 를 정상 마감할 시간
+    depends_on: [go2rtc]
+    restart: unless-stopped
+
+  # 3) FastAPI + SQLite + 모션 워커 + 텔레그램
+  api:
+    build: ./app
+    image: nvr-app:latest
+    container_name: nvr-api
+    network_mode: host
+    env_file: .env
+    # 워커 스레드가 프로세스 메모리(ROI 버전)를 공유하므로 반드시 단일 프로세스
+    command: ["sh", "-c", "exec uvicorn api:app --host 127.0.0.1 --port ${API_PORT:-18000} --no-access-log"]
+    volumes:
+      - ${REC_PATH:-./rec}:/rec:ro
+      - ${DATA_PATH:-./data}:/data
+    depends_on: [go2rtc]
+    restart: unless-stopped
+
+  # 4) Vue3 정적 + 리버스 프록시(/api, /go2rtc 인증 연동)
+  web:
+    build: ./web
+    container_name: nvr-web
+    network_mode: host
+    env_file: .env
+    depends_on: [api]
+    restart: unless-stopped
