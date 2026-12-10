@@ -1,7 +1,0 @@
-# 실행 시 생성되는 파일/비밀정보는 커밋 제외
-.env
-data/
-rec/
-web/node_modules/
-web/dist/
-__pycache__/
